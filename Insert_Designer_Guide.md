@@ -2,15 +2,19 @@
 
 This app builds a custom 3D-printable RC tire insert and exports it as an STL, ready to slice. You pick your wheel/tire fit, tune the internal structure, and it generates the part. Here's a walk-through of every section, top to bottom.
 
+> **Two settings you must get right: bore size and bore chamfer.**
+> - **Bore diameter is required and must be measured.** Caliper the beadlock ring where the insert seats and enter that number. Do not use the raw wheel bore, and do not trust a preset's bore for a different wheel. Too small and it will not go on; too large and it spins or slides on the hub.
+> - **Add a chamfer (Bore edge) around the bore.** A chamfered or rounded bore edge lets the insert slide over the beadlock hub instead of catching on it. Keep it modest: a large chamfer eats into the Face land and Bore seat, and the app warns when it goes too far. Read that warning and back the chamfer off.
+
 ## Quick Start
 
 1. Pick a **Preset** (or start from the defaults)
 2. Confirm **Bore diameter** with actual calipers — this is the one number that has to be right
-3. Tweak sidewall, pattern, and material to taste
+3. Tweak sidewall and pattern to taste
 4. Export, slice, print
 5. Read the status line under the readouts. A warning names the control to change (click it), and **Why? Guide: …** under it opens the Guide at the section that explains it.
 
-If you only change one thing today, make it **wall thickness** — it's the single biggest lever for softness (see Material & Printing below).
+If you only change one thing today, make it **wall thickness** — it's the single biggest lever for softness.
 
 **Companion guides** (in the `guides` folder, and in the app's Guide panel):
 
@@ -107,14 +111,6 @@ Full-depth ribs running bore-to-rim (or partway), on top of the cell pattern —
 | **Thickness** | Rib thickness. |
 | **Span** | *Band to rim* (from the solid sidewall band outward) or *Bore to outer ring* (full depth). Full depth = max support. |
 | **Progressive secondary ribs** | Adds a second, shorter set of ribs floating mid-span that don't carry load on light flex, but engage for extra resistance once the tread compresses further — same idea as commercial dual-stage inserts. |
-
-## Material & Printing
-
-| Control | What it does |
-|---|---|
-| **TPU durometer** | 60A (very soft) → 70A → 85A → 95A (firm). Lower = softer/bouncier but harder to print and less durable. This is the "last resort" softness lever — try wall thickness and fill first. |
-| **Nozzle diameter** | 0.4 / 0.6 / 0.8 / 1.0mm. Walls are sized in whole extrusion lines for your nozzle, and the app's readout flags any wall too thin to print cleanly. |
-| **Slicer infill (Solid)** | The sparse infill % you print Solid regions at. Slicer walls aren't counted, so expect a few grams more with 2 wall loops. Feeds Est. mass only: Solid bands, the rings fused to them and filled lugs count at this fraction. 100 % reproduces the old estimate. With Split on, the Est. mass info bubble shows each piece's mass. |
 
 ## Tread Lugs on OD
 
@@ -275,7 +271,7 @@ settings, which is the gap-or-blob problem above. If you ever do print with Clas
 
 ### Direct-drive vs. Bowden
 
-The app's Material & Printing panel already flags this as advisory; here's the fuller
+The app already flags this as advisory; here's the fuller
 version for the slicer side. Direct-drive handles 95A TPU at 0.4mm reliably at normal
 speed with minimal retraction (0.5–1.5mm). Bowden setups need noticeably more retraction
 (4–7mm, at higher speed) to clear the longer tube path, and should also slow down

@@ -4111,7 +4111,7 @@ safe when   bevel size ≤ 0.3 × Hub width     (Deep root mode)
       <div class="row"><label class="sw"><input type="checkbox" id="radProg" disabled> Progressive secondary ribs</label><button type="button" class="qtip" data-tip="Radials run the full depth and are the surest way to guarantee one connected body. Bore-to-rim adds the most sidehill support. Progressive ribs add a short second set floating mid-span -- they don't carry load on light flex, then engage for extra sidehill resistance once the tread compresses further (same idea as commercial dual-stage inserts).">?</button></div>
     </fieldset>
 
-    <fieldset>
+    <fieldset style="display:none">
       <legend>Material &amp; printing</legend>
       <div class="row"><label>TPU durometer<button type="button" class="qtip" data-tip="95A is the app's tuned default: firmer than 85A/70A but still flexible. It resists buckling in the extruder feed path better than soft TPU, which matters most on a Bowden setup.">?</button></label>
         <div class="ctl"><select id="shore" style="width:108px">
@@ -7437,7 +7437,6 @@ const LAYER_PATTERNS=[
    array is deliberately easy to extend again later. */
 const TIRE_SIZES=[
   {label:'1.9" — 110mm OD', od:110, width:38, bore:55.9, note:"This project's current verified reference -- printed and confirmed to fit a standard 1.9\" beadlock bore, bore 55.9mm (handoff section 18)."},
-  {label:'2.2" C1 — 110mm OD', od:110, width:38, bore:64, note:"2.2\" C1 wheel size: 64mm bore, 110mm OD, 38mm width at bore. Always confirm bore with calipers before printing."},
   {label:"— custom (enter dimensions below) —", od:null, width:null, bore:null, note:""}
 ];
 
@@ -9002,11 +9001,16 @@ const GUIDE_HTML=`
 <h1>HamSammy's Insert Designer</h1>
 <p class="sub2">How to use it -- a walkthrough of every option in the app.</p>
 <p>This app builds a custom 3D-printable RC tire insert and exports it as an STL, ready to slice. You pick your wheel/tire fit, tune the internal structure, and it generates the part.</p>
+<div class="boreCall" style="border:1px solid #d9a441;border-left-width:4px;border-radius:6px;padding:10px 14px;margin:14px 0;background:rgba(217,164,65,.08)"><strong>Two settings you must get right: bore size and bore chamfer.</strong>
+<ul style="margin:6px 0 0">
+<li><strong>Bore diameter is required and must be measured.</strong> Caliper the beadlock ring where the insert seats and enter that number. Do not use the raw wheel bore, and do not trust a preset's bore for a different wheel. Too small and it will not go on; too large and it spins or slides on the hub.</li>
+<li><strong>Add a chamfer (Bore edge) around the bore.</strong> A chamfered or rounded bore edge lets the insert slide over the beadlock hub instead of catching on it. Keep it modest: a large chamfer eats into the Face land and Bore seat, and the app warns when it goes too far. Read that warning and back the chamfer off.</li>
+</ul></div>
 <h3>Quick start</h3>
 <ol>
   <li>Pick a Preset (or start from Balanced / default)</li>
   <li>Confirm Bore diameter with actual calipers -- this is the one number that has to be right</li>
-  <li>Tweak sidewall, pattern, and material to taste</li>
+  <li>Tweak sidewall and pattern to taste</li>
   <li>Export, slice, print</li>
   <li>Read the status line under the readouts. A warning names the control to change (click it), and <strong>Why? Guide: &hellip;</strong> under it opens this Guide at the section that explains it.</li>
 </ol>
@@ -9122,13 +9126,6 @@ const GUIDE_HTML=`
 <tr><td>Thickness</td><td>Rib thickness.</td></tr>
 <tr><td>Span</td><td>Band to rim, or Bore to outer ring (full depth, max support).</td></tr>
 <tr><td>Progressive secondary ribs</td><td>A second, shorter rib set that only engages once the tread compresses further -- like commercial dual-stage inserts.</td></tr>
-</table>
-
-<h2>Material &amp; printing</h2>
-<table><tr><th>Control</th><th>What it does</th></tr>
-<tr><td>TPU durometer</td><td>60A (very soft) &rarr; 70A &rarr; 85A &rarr; 95A (firm, the app's tuned default). Lower = softer but harder to print, less durable. Last-resort softness lever -- try wall thickness and fill first. Shore A is strongly nonlinear at the top end: 85A&rarr;95A is roughly a 3x stiffness jump, not a mild step.</td></tr>
-<tr><td>Nozzle diameter</td><td>0.4mm (default) / 0.6 / 0.8 / 1.0mm. Walls are sized in whole extrusion lines; the app flags any wall too thin to print cleanly.</td></tr>
-<tr><td>Slicer infill (Solid)</td><td>The sparse infill % you print Solid regions at. Slicer walls aren't counted, so expect a few grams more with 2 wall loops. Feeds Est. mass only &mdash; Solid bands, the rings fused to them and filled lugs count at this fraction, so a Solid build at 4 % no longer reads as if it were printed solid. 100 % reproduces the old estimate. With Split on, the Est. mass info bubble shows each piece's mass.</td></tr>
 </table>
 
 <h2>Tread lugs on OD</h2>
