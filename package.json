@@ -1,0 +1,14 @@
+{
+  "name": "insert-designer",
+  "private": true,
+  "description": "HamSammy's Insert Designer: regression and audit scripts (the app itself is insert-designer.html and needs no build).",
+  "scripts": {
+    "regress": "node tests/regress.js",
+    "regress:update": "node tests/regress.js --update",
+    "audit": "node tests/run.js insert-designer.html tests/q_audit.js",
+    "test:layers": "node tests/layer_synth.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.47.2"
+  }
+}

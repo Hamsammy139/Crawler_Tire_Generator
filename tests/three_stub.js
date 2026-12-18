@@ -1,0 +1,1 @@
+(function(){let cv=null;const mk=()=>new Proxy(function(){},{get:(t,k)=>{if(k==='domElement'){return cv||(cv=document.createElement('canvas'));}if(k===Symbol.toPrimitive)return()=>0;if(k==='then')return undefined;if(k==='length')return 0;if(k===Symbol.iterator)return function*(){};return mk();},apply:()=>mk(),construct:()=>mk(),set:()=>true});window.THREE=mk();})();

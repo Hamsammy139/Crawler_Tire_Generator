@@ -1,0 +1,23 @@
+# Working backups / snapshots — kept locally, not tracked in git history.
+# The file naming convention this project uses (insert-designer_pre-sectionNN-backup.html)
+# captures a full copy before each major change, which is great for local recovery
+# but noisy and redundant once the file is under real version control.
+insert-designer_pre-*-backup.html
+insert-designer_*-backup.html
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Google site-verification files (auto-generated, no need to track)
+google*.html
+
+# Large reference images not needed to run the app (uncomment if you'd rather
+# not track these in git — they're fine to keep if you want full history)
+# *.png
+
+# Test tooling
+node_modules/
+tests/tmp/
